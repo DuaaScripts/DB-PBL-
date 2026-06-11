@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<title>LMS — Enhanced ER Diagram</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #0f172a; font-family: 'Segoe UI', sans-serif; display: flex; flex-direction: column; align-items: center; padding: 40px 20px; min-height: 100vh; }
+  h1 { color: #e2e8f0; font-size: 22px; font-weight: 700; margin-bottom: 6px; letter-spacing: 1px; }
+  p.sub { color: #64748b; font-size: 13px; margin-bottom: 30px; }
+  svg { max-width: 100%; height: auto; }
+  .legend { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; margin-top: 24px; }
+  .leg { display: flex; align-items: center; gap: 8px; font-size: 12px; color: #94a3b8; }
+  .leg-box { width: 18px; height: 14px; border-radius: 3px; border: 2px solid; }
+</style>
+</head>
+<body>
+<h1>Library Management System — EERD</h1>
+<p class="sub">CS160 Database Systems · SE-25 · Ms. Saima Yasmeen</p>
+
+<svg viewBox="0 0 1400 1050" xmlns="http://www.w3.org/2000/svg" width="1400" height="1050">
+  <defs>
+    <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#64748b"/>
+    </marker>
+    <marker id="arr2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#38bdf8"/>
+    </marker>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+      <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background grid -->
+  <rect width="1400" height="1050" fill="#0f172a"/>
+  <g stroke="#1e293b" stroke-width="1" opacity="0.5">
+    <line x1="0" y1="100" x2="1400" y2="100"/>
+    <line x1="0" y1="200" x2="1400" y2="200"/>
+    <line x1="0" y1="300" x2="1400" y2="300"/>
+    <line x1="0" y1="400" x2="1400" y2="400"/>
+    <line x1="0" y1="500" x2="1400" y2="500"/>
+    <line x1="0" y1="600" x2="1400" y2="600"/>
+    <line x1="0" y1="700" x2="1400" y2="700"/>
+    <line x1="0" y1="800" x2="1400" y2="800"/>
+    <line x1="0" y1="900" x2="1400" y2="900"/>
+    <line x1="0" y1="1000" x2="1400" y2="1000"/>
+    <line x1="140" y1="0" x2="140" y2="1050"/>
+    <line x1="280" y1="0" x2="280" y2="1050"/>
+    <line x1="420" y1="0" x2="420" y2="1050"/>
+    <line x1="560" y1="0" x2="560" y2="1050"/>
+    <line x1="700" y1="0" x2="700" y2="1050"/>
+    <line x1="840" y1="0" x2="840" y2="1050"/>
+    <line x1="980" y1="0" x2="980" y2="1050"/>
+    <line x1="1120" y1="0" x2="1120" y2="1050"/>
+    <line x1="1260" y1="0" x2="1260" y2="1050"/>
+  </g>
+
+  <!-- ══ SUPERTYPE : Person ══ -->
+  <rect x="540" y="30" width="320" height="180" rx="12" fill="#1e3a5f" stroke="#38bdf8" stroke-width="2.5" filter="url(#glow)"/>
+  <rect x="540" y="30" width="320" height="36" rx="12" fill="#0ea5e9"/>
+  <rect x="540" y="54" width="320" height="12" fill="#0ea5e9"/>
+  <text x="700" y="53" fill="white" font-size="14" font-weight="700" text-anchor="middle">Person</text>
+  <text x="700" y="68" fill="#bae6fd" font-size="10" text-anchor="middle">SUPERTYPE</text>
+  <!-- Attributes -->
+  <text x="558" y="90" fill="#fbbf24" font-size="11" font-weight="bold">🔑 PersonID (PK)</text>
+  <text x="558" y="108" fill="#e2e8f0" font-size="11">FirstName, LastName</text>
+  <text x="558" y="124" fill="#e2e8f0" font-size="11">Email (UNIQUE, NOT NULL)</text>
+  <text x="558" y="140" fill="#e2e8f0" font-size="11">Phone, Address</text>
+  <text x="558" y="156" fill="#e2e8f0" font-size="11">Gender CHECK(M/F/Other)</text>
+  <text x="558" y="172" fill="#e2e8f0" font-size="11">DateOfBirth, CreatedAt</text>
+  <!-- ISA diamond -->
+  <polygon points="700,210 740,240 700,270 660,240" fill="#1e3a5f" stroke="#38bdf8" stroke-width="2"/>
+  <text x="700" y="244" fill="#38bdf8" font-size="12" font-weight="bold" text-anchor="middle">ISA</text>
+  <!-- Lines from Person to ISA -->
+  <line x1="700" y1="210" x2="700" y2="210" stroke="#38bdf8" stroke-width="1.5"/>
+  <line x1="700" y1="205" x2="700" y2="215" stroke="#38bdf8" stroke-width="2"/>
+
+  <!-- ══ SUBTYPE : Member ══ -->
+  <rect x="360" y="300" width="280" height="200" rx="12" fill="#1a3a2a" stroke="#22c55e" stroke-width="2.5"/>
+  <rect x="360" y="300" width="280" height="36" rx="12" fill="#16a34a"/>
+  <rect x="360" y="324" width="280" height="12" fill="#16a34a"/>
+  <text x="500" y="323" fill="white" font-size="14" font-weight="700" text-anchor="middle">Member</text>
+  <text x="500" y="338" fill="#bbf7d0" font-size="10" text-anchor="middle">SUBTYPE of Person</text>
+  <text x="378" y="360" fill="#fbbf24" font-size="11" font-weight="bold">🔑 MemberID (PK)</text>
+  <text x="378" y="378" fill="#a78bfa" font-size="11">🔗 PersonID (FK → Person)</text>
+  <text x="378" y="396" fill="#e2e8f0" font-size="11">MembershipType CHECK</text>
+  <text x="378" y="412" fill="#e2e8f0" font-size="11">MembershipStart, End</text>
+  <text x="378" y="428" fill="#e2e8f0" font-size="11">MaxBorrowLimit (1–10)</text>
+  <text x="378" y="446" fill="#e2e8f0" font-size="11">IsActive BIT DEFAULT 1</text>
+  <text x="378" y="464" fill="#e2e8f0" font-size="11">⟵ Total Participation</text>
+  <!-- Lines ISA to Member -->
+  <line x1="680" y1="250" x2="500" y2="300" stroke="#22c55e" stroke-width="1.5" stroke-dasharray="6,3"/>
+
+  <!-- ══ SUBTYPE : Staff ══ -->
+  <rect x="760" y="300" width="280" height="180" rx="12" fill="#2a1f3a" stroke="#a78bfa" stroke-width="2.5"/>
+  <rect x="760" y="300" width="280" height="36" rx="12" fill="#7c3aed"/>
+  <rect x="760" y="324" width="280" height="12" fill="#7c3aed"/>
+  <text x="900" y="323" fill="white" font-size="14" font-weight="700" text-anchor="middle">Staff</text>
+  <text x="900" y="338" fill="#ddd6fe" font-size="10" text-anchor="middle">SUBTYPE of Person</text>
+  <text x="778" y="360" fill="#fbbf24" font-size="11" font-weight="bold">🔑 StaffID (PK)</text>
+  <text x="778" y="378" fill="#a78bfa" font-size="11">🔗 PersonID (FK → Person)</text>
+  <text x="778" y="396" fill="#e2e8f0" font-size="11">Role CHECK(Lib/Asst/Admin)</text>
+  <text x="778" y="414" fill="#e2e8f0" font-size="11">Department, Salary</text>
+  <text x="778" y="432" fill="#e2e8f0" font-size="11">HireDate</text>
+  <text x="778" y="450" fill="#e2e8f0" font-size="11">⟵ Partial Participation</text>
+  <!-- Lines ISA to Staff -->
+  <line x1="720" y1="250" x2="900" y2="300" stroke="#a78bfa" stroke-width="1.5" stroke-dasharray="6,3"/>
+
+  <!-- ══ BOOK ══ -->
+  <rect x="540" y="530" width="320" height="200" rx="12" fill="#2a1e0a" stroke="#f59e0b" stroke-width="2.5"/>
+  <rect x="540" y="530" width="320" height="36" rx="12" fill="#d97706"/>
+  <rect x="540" y="554" width="320" height="12" fill="#d97706"/>
+  <text x="700" y="553" fill="white" font-size="14" font-weight="700" text-anchor="middle">Book</text>
+  <text x="700" y="568" fill="#fef3c7" font-size="10" text-anchor="middle">STRONG ENTITY</text>
+  <text x="558" y="590" fill="#fbbf24" font-size="11" font-weight="bold">🔑 BookID (PK)</text>
+  <text x="558" y="608" fill="#e2e8f0" font-size="11">ISBN (UNIQUE NOT NULL)</text>
+  <text x="558" y="624" fill="#a78bfa" font-size="11">🔗 CategoryID (FK)</text>
+  <text x="558" y="640" fill="#a78bfa" font-size="11">🔗 PublisherID (FK)</text>
+  <text x="558" y="656" fill="#e2e8f0" font-size="11">Title, Edition, Language</text>
+  <text x="558" y="672" fill="#e2e8f0" font-size="11">TotalCopies, PublishYear</text>
+  <text x="558" y="688" fill="#e2e8f0" font-size="11">ShelfLocation</text>
+  <!-- Line from Member to Book (via BorrowTransaction) -->
+
+  <!-- ══ WEAK ENTITY : BookCopy ══ -->
+  <rect x="102" y="530" width="270" height="165" rx="12" fill="#1e2a3a" stroke="#38bdf8" stroke-width="2" stroke-dasharray="8,4"/>
+  <rect x="110" y="538" width="254" height="149" rx="8" fill="#1e2a3a" stroke="#38bdf8" stroke-width="1.5"/>
+  <rect x="110" y="538" width="254" height="36" rx="8" fill="#0e7490"/>
+  <rect x="110" y="562" width="254" height="12" fill="#0e7490"/>
+  <text x="237" y="561" fill="white" font-size="14" font-weight="700" text-anchor="middle">BookCopy</text>
+  <text x="237" y="576" fill="#cffafe" font-size="10" text-anchor="middle">WEAK ENTITY</text>
+  <text x="128" y="598" fill="#fbbf24" font-size="11" font-weight="bold">🔑 CopyID (PK)</text>
+  <text x="128" y="616" fill="#a78bfa" font-size="11">🔗 BookID (FK → Book)</text>
+  <text x="128" y="634" fill="#e2e8f0" font-size="11">CopyNumber (partial key)</text>
+  <text x="128" y="652" fill="#e2e8f0" font-size="11">Condition CHECK</text>
+  <text x="128" y="670" fill="#e2e8f0" font-size="11">IsAvailable BIT</text>
+  <!-- Identifying relationship line -->
+  <line x1="380" y1="612" x2="540" y2="630" stroke="#38bdf8" stroke-width="2.5"/>
+  <text x="445" y="608" fill="#38bdf8" font-size="10" text-anchor="middle">Identifies</text>
+
+  <!-- ══ CATEGORY ══ -->
+  <rect x="980" y="530" width="220" height="140" rx="12" fill="#2a1a0a" stroke="#fb923c" stroke-width="2"/>
+  <rect x="980" y="530" width="220" height="34" rx="12" fill="#ea580c"/>
+  <rect x="980" y="552" width="220" height="12" fill="#ea580c"/>
+  <text x="1090" y="551" fill="white" font-size="14" font-weight="700" text-anchor="middle">Category</text>
+  <text x="998" y="578" fill="#fbbf24" font-size="11" font-weight="bold">🔑 CategoryID (PK)</text>
+  <text x="998" y="596" fill="#e2e8f0" font-size="11">CategoryName (UNIQUE)</text>
+  <text x="998" y="614" fill="#e2e8f0" font-size="11">Description</text>
+  <!-- Book to Category -->
+  <line x1="860" y1="630" x2="980" y2="598" stroke="#fb923c" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="920" y="608" fill="#fb923c" font-size="10">N:1</text>
+
+  <!-- ══ PUBLISHER ══ -->
+  <rect x="980" y="700" width="220" height="140" rx="12" fill="#0a2a1a" stroke="#34d399" stroke-width="2"/>
+  <rect x="980" y="700" width="220" height="34" rx="12" fill="#059669"/>
+  <rect x="980" y="722" width="220" height="12" fill="#059669"/>
+  <text x="1090" y="721" fill="white" font-size="14" font-weight="700" text-anchor="middle">Publisher</text>
+  <text x="998" y="748" fill="#fbbf24" font-size="11" font-weight="bold">🔑 PublisherID (PK)</text>
+  <text x="998" y="766" fill="#e2e8f0" font-size="11">PublisherName (UNIQUE)</text>
+  <text x="998" y="784" fill="#e2e8f0" font-size="11">Country, Website</text>
+  <!-- Book to Publisher -->
+  <line x1="860" y1="680" x2="980" y2="748" stroke="#34d399" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="928" y="705" fill="#34d399" font-size="10">N:1</text>
+
+  <!-- ══ AUTHOR ══ -->
+  <rect x="60" y="300" width="240" height="150" rx="12" fill="#1a1a3a" stroke="#818cf8" stroke-width="2"/>
+  <rect x="60" y="300" width="240" height="34" rx="12" fill="#4338ca"/>
+  <rect x="60" y="322" width="240" height="12" fill="#4338ca"/>
+  <text x="180" y="321" fill="white" font-size="14" font-weight="700" text-anchor="middle">Author</text>
+  <text x="78" y="348" fill="#fbbf24" font-size="11" font-weight="bold">🔑 AuthorID (PK)</text>
+  <text x="78" y="366" fill="#e2e8f0" font-size="11">FirstName, LastName</text>
+  <text x="78" y="384" fill="#e2e8f0" font-size="11">Nationality</text>
+  <text x="78" y="402" fill="#e2e8f0" font-size="11">BirthYear CHECK</text>
+  <text x="78" y="420" fill="#e2e8f0" font-size="11">&#60;multi-valued&#62; Books</text>
+
+  <!-- ══ ASSOCIATIVE ENTITY : BookAuthor ══ -->
+  <rect x="245" y="460" width="215" height="100" rx="8" fill="#1a1a2a" stroke="#818cf8" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <polygon points="352,455 430,490 352,525 274,490" fill="none" stroke="#818cf8" stroke-width="1.5"/>
+  <text x="352" y="487" fill="#818cf8" font-size="12" font-weight="bold" text-anchor="middle">BookAuthor</text>
+  <text x="352" y="502" fill="#c7d2fe" font-size="10" text-anchor="middle">ASSOCIATIVE ENTITY</text>
+  <text x="352" y="516" fill="#c7d2fe" font-size="10" text-anchor="middle">M:N (BookID, AuthorID, Role)</text>
+  <!-- Author to BookAuthor -->
+  <line x1="237" y1="400" x2="300" y2="465" stroke="#818cf8" stroke-width="1.5"/>
+  <text x="245" y="440" fill="#818cf8" font-size="10">M</text>
+  <!-- BookAuthor to Book -->
+  <line x1="420" y1="490" x2="540" y2="580" stroke="#818cf8" stroke-width="1.5"/>
+  <text x="490" y="520" fill="#818cf8" font-size="10">N</text>
+
+  <!-- ══ BORROW TRANSACTION ══ -->
+  <rect x="60" y="720" width="300" height="200" rx="12" fill="#2a1e0a" stroke="#fbbf24" stroke-width="2.5"/>
+  <rect x="60" y="720" width="300" height="36" rx="12" fill="#b45309"/>
+  <rect x="60" y="744" width="300" height="12" fill="#b45309"/>
+  <text x="210" y="743" fill="white" font-size="14" font-weight="700" text-anchor="middle">BorrowTransaction</text>
+  <text x="210" y="758" fill="#fef3c7" font-size="10" text-anchor="middle">ASSOCIATIVE + TRIGGER TARGET</text>
+  <text x="78" y="780" fill="#fbbf24" font-size="11" font-weight="bold">🔑 TransactionID (PK)</text>
+  <text x="78" y="798" fill="#a78bfa" font-size="11">🔗 MemberID (FK)</text>
+  <text x="78" y="816" fill="#a78bfa" font-size="11">🔗 CopyID (FK)</text>
+  <text x="78" y="834" fill="#a78bfa" font-size="11">🔗 StaffID (FK)</text>
+  <text x="78" y="852" fill="#e2e8f0" font-size="11">BorrowDate, DueDate</text>
+  <text x="78" y="870" fill="#e2e8f0" font-size="11">ReturnDate, Status CHECK</text>
+  <text x="78" y="888" fill="#e2e8f0" font-size="11">CHECK(DueDate &gt; BorrowDate)</text>
+  <!-- Member to BorrowTransaction -->
+  <line x1="440" y1="490" x2="210" y2="720" stroke="#22c55e" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="290" y="640" fill="#22c55e" font-size="10">1:N</text>
+  <!-- BookCopy to BorrowTransaction -->
+  <line x1="237" y1="695" x2="210" y2="720" stroke="#38bdf8" stroke-width="1.5" marker-end="url(#arr)"/>
+  <!-- Staff to BorrowTransaction -->
+  <line x1="800" y1="450" x2="360" y2="780" stroke="#a78bfa" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arr)"/>
+
+  <!-- ══ FINE ══ -->
+  <rect x="430" y="830" width="240" height="150" rx="12" fill="#2a0a0a" stroke="#ef4444" stroke-width="2"/>
+  <rect x="430" y="830" width="240" height="34" rx="12" fill="#dc2626"/>
+  <rect x="430" y="852" width="240" height="12" fill="#dc2626"/>
+  <text x="550" y="851" fill="white" font-size="14" font-weight="700" text-anchor="middle">Fine</text>
+  <text x="448" y="878" fill="#fbbf24" font-size="11" font-weight="bold">🔑 FineID (PK)</text>
+  <text x="448" y="896" fill="#a78bfa" font-size="11">🔗 TransactionID (FK, UNIQUE)</text>
+  <text x="448" y="914" fill="#e2e8f0" font-size="11">FineAmount CHECK(&gt;0)</text>
+  <text x="448" y="932" fill="#e2e8f0" font-size="11">Reason, IssuedOn</text>
+  <text x="448" y="950" fill="#e2e8f0" font-size="11">IsPaid BIT DEFAULT 0</text>
+  <!-- BorrowTransaction to Fine -->
+  <line x1="260" y1="920" x2="430" y2="900" stroke="#ef4444" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="345" y="898" fill="#ef4444" font-size="10">1:1</text>
+
+  <!-- ══ FINE PAYMENT ══ -->
+  <rect x="720" y="830" width="240" height="150" rx="12" fill="#1a0a2a" stroke="#e879f9" stroke-width="2"/>
+  <rect x="720" y="830" width="240" height="34" rx="12" fill="#a21caf"/>
+  <rect x="720" y="852" width="240" height="12" fill="#a21caf"/>
+  <text x="840" y="851" fill="white" font-size="14" font-weight="700" text-anchor="middle">FinePayment</text>
+  <text x="738" y="878" fill="#fbbf24" font-size="11" font-weight="bold">🔑 PaymentID (PK)</text>
+  <text x="738" y="896" fill="#a78bfa" font-size="11">🔗 FineID (FK → Fine)</text>
+  <text x="738" y="914" fill="#e2e8f0" font-size="11">AmountPaid CHECK(&gt;0)</text>
+  <text x="738" y="932" fill="#e2e8f0" font-size="11">PaidOn DATETIME</text>
+  <text x="738" y="950" fill="#e2e8f0" font-size="11">Method CHECK(Cash/Card/Online)</text>
+  <!-- Fine to FinePayment -->
+  <line x1="670" y1="910" x2="720" y2="910" stroke="#e879f9" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="695" y="904" fill="#e879f9" font-size="10">1:N</text>
+
+  <!-- ══ RESERVATION ══ -->
+  <rect x="1050" y="320" width="270" height="165" rx="12" fill="#0a1a2a" stroke="#60a5fa" stroke-width="2"/>
+  <rect x="1050" y="320" width="270" height="34" rx="12" fill="#1d4ed8"/>
+  <rect x="1050" y="342" width="270" height="12" fill="#1d4ed8"/>
+  <text x="1185" y="341" fill="white" font-size="14" font-weight="700" text-anchor="middle">Reservation</text>
+  <text x="1068" y="368" fill="#fbbf24" font-size="11" font-weight="bold">🔑 ReservationID (PK)</text>
+  <text x="1068" y="386" fill="#a78bfa" font-size="11">🔗 MemberID (FK)</text>
+  <text x="1068" y="404" fill="#a78bfa" font-size="11">🔗 BookID (FK)</text>
+  <text x="1068" y="422" fill="#e2e8f0" font-size="11">ReservedOn, ExpiresOn</text>
+  <text x="1068" y="440" fill="#e2e8f0" font-size="11">ReservStatus CHECK</text>
+  <text x="1068" y="458" fill="#e2e8f0" font-size="11">(Pending/Fulfilled/etc.)</text>
+  <!-- Member to Reservation -->
+  <line x1="640" y1="420" x2="1050" y2="380" stroke="#60a5fa" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arr)"/>
+  <!-- Book to Reservation -->
+  <line x1="860" y1="580" x2="1185" y2="485" stroke="#60a5fa" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arr)"/>
+  <text x="1020" y="540" fill="#60a5fa" font-size="10">M:N</text>
+
+  <!-- ══ AUDIT LOG ══ -->
+  <rect x="1050" y="860" width="270" height="140" rx="12" fill="#1a1a1a" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6,3"/>
+  <rect x="1050" y="860" width="270" height="34" rx="12" fill="#374151"/>
+  <text x="1185" y="881" fill="white" font-size="14" font-weight="700" text-anchor="middle">AuditLog</text>
+  <text x="1068" y="908" fill="#fbbf24" font-size="11" font-weight="bold">🔑 LogID (PK)</text>
+  <text x="1068" y="926" fill="#e2e8f0" font-size="11">TableName, Operation</text>
+  <text x="1068" y="944" fill="#e2e8f0" font-size="11">RecordID, ChangedBy</text>
+  <text x="1068" y="962" fill="#e2e8f0" font-size="11">ChangeTime, OldData, NewData</text>
+  <text x="1068" y="980" fill="#fbbf24" font-size="10">⚡ Populated by TRIGGER</text>
+  <!-- Arrow from BorrowTransaction to AuditLog -->
+  <line x1="360" y1="900" x2="1050" y2="940" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4,4" marker-end="url(#arr)"/>
+
+  <!-- TRIGGER labels on BorrowTransaction -->
+  <rect x="60" y="960" width="300" height="60" rx="8" fill="#1e1203" stroke="#f59e0b" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="210" y="978" fill="#fbbf24" font-size="10" font-weight="bold" text-anchor="middle">⚡ TRIGGERS ATTACHED</text>
+  <text x="210" y="993" fill="#fef3c7" font-size="10" text-anchor="middle">trg_CheckBorrowLimit (INSTEAD OF INSERT)</text>
+  <text x="210" y="1007" fill="#fef3c7" font-size="10" text-anchor="middle">trg_MarkCopy(Un)Available | trg_AuditBorrow</text>
+
+  <!-- Title box -->
+  <rect x="1050" y="30" width="320" height="90" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+  <text x="1210" y="55" fill="#e2e8f0" font-size="13" font-weight="700" text-anchor="middle">CS160 — Database Systems</text>
+  <text x="1210" y="73" fill="#94a3b8" font-size="11" text-anchor="middle">Library Management System</text>
+  <text x="1210" y="91" fill="#64748b" font-size="10" text-anchor="middle">EERD · SE-25 · Ms. Saima Yasmeen</text>
+  <text x="1210" y="109" fill="#475569" font-size="10" text-anchor="middle">13 Tables · 4 Triggers · 3 Views</text>
+
+  <!-- Cardinality labels -->
+  <text x="500" y="510" fill="#22c55e" font-size="11" font-weight="bold">Total ▼</text>
+  <text x="870" y="298" fill="#a78bfa" font-size="11" font-weight="bold">Partial ▼</text>
+</svg>
+
+<div class="legend">
+  <div class="leg"><div class="leg-box" style="background:#0ea5e920;border-color:#38bdf8"></div> Supertype Entity</div>
+  <div class="leg"><div class="leg-box" style="background:#16a34a20;border-color:#22c55e"></div> Subtype (Member)</div>
+  <div class="leg"><div class="leg-box" style="background:#7c3aed20;border-color:#a78bfa"></div> Subtype (Staff)</div>
+  <div class="leg"><div class="leg-box" style="background:#d9770620;border-color:#f59e0b"></div> Strong Entity</div>
+  <div class="leg"><div class="leg-box" style="background:#0e749020;border-color:#38bdf8;border-style:dashed"></div> Weak Entity</div>
+  <div class="leg"><div class="leg-box" style="background:#4338ca20;border-color:#818cf8;border-style:dashed"></div> Associative Entity</div>
+  <div class="leg"><div class="leg-box" style="background:#dc262620;border-color:#ef4444"></div> Fine / Payment</div>
+  <div class="leg"><div class="leg-box" style="background:#37415120;border-color:#94a3b8;border-style:dashed"></div> Audit Log (Trigger)</div>
+  <div class="leg"><span style="color:#fbbf24;font-size:14px">🔑</span> Primary Key</div>
+  <div class="leg"><span style="color:#a78bfa;font-size:14px">🔗</span> Foreign Key</div>
+</div>
+</body>
+</html>
